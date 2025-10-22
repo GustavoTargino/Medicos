@@ -1,0 +1,15 @@
+#{extends 'main.html' /}
+#{set title:'Listagem de Medicos' /}
+
+<h1>Listagem de Medicos</h1>
+
+<ul>
+	#{list items:medicos, as:'medico'}
+	<li>${medico}</li>
+	#{/list}
+	#{else}
+	<li>Nenhnum medico cadastrado.
+		#{/else}
+</ul>
+
+<a href="@{Medicos.form}">Cadastrar Novo Medico</a>

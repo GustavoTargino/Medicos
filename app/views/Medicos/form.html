@@ -1,0 +1,31 @@
+#{extends 'main.html' /}
+#{set title:'Cadastro de Medicos' /}
+
+<h1>Cadastro de Medicos</h1>
+
+<form action="@{Medicos.salvar}">
+	<label>Nome:</label><br />
+	<input type="text" name="medico.nome" /><br />
+
+	<label>Peso:</label><br />
+	<input type="text" name="medico.crm" /><br />
+
+	<label>Data de Nascimento:</label><br />
+	<input type="text" name="medico.dataNascimento" /><br />
+	
+	<div class="mb-3">
+		<label class="form-label">Especialidade:</label>
+		<select class="form-select" name="medico.especialidade.id">
+			#{list items:especialidade, as:'e'}
+				<option value="${e.id}" 
+					${e.id == p?.especialidade?.id ? 'selected' : ''}>
+						${e.nome}
+				</option>
+			#{/list}
+		</select>
+	</div>
+	
+	
+
+	<input type="submit" />
+</form>
