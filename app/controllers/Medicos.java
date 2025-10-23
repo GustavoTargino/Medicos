@@ -4,6 +4,7 @@ import java.util.List;
 
 import models.Especialidade;
 import models.Medico;
+import play.data.validation.Valid;
 import play.mvc.Controller;
 
 public class Medicos extends Controller {
@@ -17,8 +18,19 @@ public class Medicos extends Controller {
 		List<Medico> medicos = Medico.findAll();
 		render(medicos);
 	}
+	
+	
 
-	public static void salvar(Medico medico) {
+	public static void salvar(@Valid Medico medico) {
+		
+		if (validation.hasErrors()) {
+			params.flash();
+			validation.keep();
+			form();
+		
+		}
+		
+		flash.success(medico.nome + " foi cadastrado com sucesso.");
 		medico.save();
 		listar();
 	}

@@ -10,14 +10,25 @@
 	#{set title:'Cadastro de medicos' /}
 #{/else}
 
+#{ifErrors}
+	<div class="alert alert-warning alert-dismissible fade show" role="alert">
+	  <ul>
+		#{errors}
+			<li>${error.key} - ${error}</li>
+		#{/errors}
+	  </ul>
+	  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+#{/ifErrors}
+
 <form action="@{Medicos.salvar}">
 <input type="hidden" name="medico.id" value="${medico?.id}" />
 
 	<label>Nome:</label><br />
-	<input type="text" name="medico.nome" value="${medico?.nome}" /><br />
+	<input type="text" name="medico.nome" value="${flash['medico.nome'] ? flash['medico.nome'] : medico?.nome}"/><br />
 
 	<label>CRM:</label><br />
-	<input type="text" name="medico.crm" value="${medico?.crm}"/><br />
+	<input type="text" name="medico.crm" value="${flash['medico.crm'] ? flash['medico.crm'] : medico?.crm}"/><br />
 
 	<label>Data de Nascimento:</label><br />
 	<input type="text" name="medico.dataNascimento"  value="${medico?.dataNascimento}"/><br />
