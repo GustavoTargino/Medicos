@@ -13,7 +13,7 @@ public class Medico extends Model {
 
 	public String nome;
 	public Integer crm;
-	public Date dataNascimento;
+	public String dataNascimento;
 	
 	@ManyToOne
 	public Especialidade especialidade;
@@ -24,3 +24,5 @@ public class Medico extends Model {
 	}
 
 }
+
+

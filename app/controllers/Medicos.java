@@ -27,4 +27,10 @@ public class Medicos extends Controller {
 		Medico medico = Medico.findById(id);
 		medico.delete();
 	}
+	
+	public static void editar(Long id) {
+		Medico medico = Medico.findById(id);
+		List<Especialidade> especialidade = Especialidade.findAll();
+		renderTemplate("Medicos/form.html", medico, especialidade);
+	}
 }
