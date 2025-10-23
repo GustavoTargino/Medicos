@@ -3,29 +3,38 @@
 
 <h1>Cadastro de Medicos</h1>
 
-<form action="@{Medicos.salvar}">
-	<label>Nome:</label><br />
-	<input type="text" name="medico.nome" /><br />
+#{if p}
+	#{set title:'Edição de medicos' /}
+#{/if}
+#{else}
+	#{set title:'Cadastro de medicos' /}
+#{/else}
 
-	<label>Peso:</label><br />
-	<input type="text" name="medico.crm" /><br />
+<form action="@{Medicos.salvar}">
+<input type="hidden" name="medico.id" value="${medico?.id}" />
+
+	<label>Nome:</label><br />
+	<input type="text" name="medico.nome" value="${medico?.nome}" /><br />
+
+	<label>CRM:</label><br />
+	<input type="text" name="medico.crm" value="${medico?.crm}"/><br />
 
 	<label>Data de Nascimento:</label><br />
-	<input type="text" name="medico.dataNascimento" /><br />
+	<input type="text" name="medico.dataNascimento"  value="${medico?.dataNascimento}"/><br />
 	
 	<div class="mb-3">
 		<label class="form-label">Especialidade:</label>
 		<select class="form-select" name="medico.especialidade.id">
 			#{list items:especialidade, as:'e'}
 				<option value="${e.id}" 
-					${e.id == p?.especialidade?.id ? 'selected' : ''}>
+					${e.id == medico?.especialidade?.id ? 'selected' : ''}>
 						${e.nome}
 				</option>
 			#{/list}
 		</select>
 	</div>
-	
-	
 
-	<input type="submit" />
+	<input class="btn btn-primary" type="submit"
+		value="${medico ? 'Editar':'Cadastrar'}" />
+		
 </form>

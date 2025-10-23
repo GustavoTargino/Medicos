@@ -5,7 +5,10 @@
 
 <ul>
 	#{list items:medicos, as:'medico'}
-	<li>${medico}</li>
+	
+	<li>${medico}
+	<a href="@{Medicos.editar(medico.id)}">Editar</a></li>
+	
 	#{/list}
 	#{else}
 	<li>Nenhnum medico cadastrado.
